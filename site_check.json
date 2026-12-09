@@ -1,10 +1,9 @@
 {
- "date": "2026-12-08",
- "upcoming": 523,
+ "date": "2026-12-09",
+ "upcoming": 517,
  "blank": [
   "Aleph Aguiar Quintet",
   "An Evening of Classics with Betty Gray",
-  "Annie Whitehead New Quintet",
   "BEATRICE",
   "Ben Goodman",
   "Brandon Allen Quartet",
@@ -67,19 +66,18 @@
  ],
  "venue_counts": {
   "PizzaExpress Live The Pheasantry": 54,
-  "PizzaExpress Live Soho": 115,
+  "PizzaExpress Live Soho": 114,
   "PizzaExpress Live Leicester Square": 14,
-  "PizzaExpress Live Holborn": 90,
+  "PizzaExpress Live Holborn": 89,
   "Highams Park Jazz Club": 1,
   "Lauderdale House": 7,
   "606 Club": 4,
-  "Vortex Jazz Club": 33,
+  "Vortex Jazz Club": 32,
   "Trinity Laban": 2,
   "World Heart Beat": 9,
-  "Ronnie Scott's": 184,
+  "Ronnie Scott's": 182,
   "Ladbroke Hall": 2,
   "Jazzlive at The Crypt": 2,
-  "Milton Court": 5,
-  "East Side Jazz Club": 1
+  "Milton Court": 5
  }
 }
