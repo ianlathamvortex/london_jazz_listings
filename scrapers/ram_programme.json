@@ -1,0 +1,40 @@
+{
+ "_note": "Royal Academy of Music jazz programme, read manually from ram.ac.uk/whats-on (Jazz filter) on 2026-12-13. Site blocks automated fetching; refresh monthly via browser. Times/venues left blank where the page does not state them.",
+ "events": [
+  {
+   "date": "2027-01-22",
+   "title": "Academy Jazz Orchestra with Miguel Zenón",
+   "start_time": "",
+   "url": "https://www.ram.ac.uk/book/instance/144002",
+   "description": "Saxophonist Miguel Zenón, a Visiting Professor at the Academy, leads a performance of his Grammy Award-winning music for big band."
+  },
+  {
+   "date": "2027-02-03",
+   "title": "Academy Jazz Festival: Jim Hart, Mark Kavuma and Misha Mullov-Abbado",
+   "start_time": "18:00",
+   "url": "https://www.ram.ac.uk/events/academy-jazz-festival#dates",
+   "description": "Thirteenth Academy festival, with students working alongside guest artists who lead small ensembles in performances of their own music."
+  },
+  {
+   "date": "2027-02-04",
+   "title": "Academy Jazz Festival: Kit Downes, Nikki Iles and Andrew Rathbun",
+   "start_time": "18:00",
+   "url": "https://www.ram.ac.uk/events/academy-jazz-festival#dates",
+   "description": "Thirteenth Academy festival, with students working alongside guest artists who lead small ensembles in performances of their own music. Rathbun, a Canadian saxophonist, makes his first appearance."
+  },
+  {
+   "date": "2027-03-04",
+   "title": "Academy Jazz Orchestra with Luigi Grasso",
+   "start_time": "",
+   "url": "https://www.ram.ac.uk/book/instance/149201",
+   "description": "Baritone saxophonist Luigi Grasso guests as the Academy continues its partnership with the NDR Bigband, playing his music alongside works by UK composers and arrangers who have worked at the Hamburg studios."
+  },
+  {
+   "date": "2027-03-05",
+   "title": "Jazz Ensembles",
+   "start_time": "",
+   "url": "https://www.ram.ac.uk/book/instance/149401",
+   "description": "Concert marking the culmination of the small ensemble projects on the course."
+  }
+ ]
+}
