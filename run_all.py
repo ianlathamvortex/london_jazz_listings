@@ -45,6 +45,7 @@ SCRAPERS = [
     ("Lauderdale House", "scraper_lauderdale", "weekly"),
     ("World Heart Beat", "scraper_worldheartbeat", "weekly"),
     ("Highams Park Jazz", "scraper_highamsparkjazz", "weekly"),
+    ("Blue Note London", "scraper_bluenote", "weekly"),
     ("Trinity Laban", "scraper_trinitylaban", "monthly"),
     ("Guildhall (GSMD)", "scraper_gsmd", "monthly"),
     ("Wigmore Hall", "scraper_wigmorehall", "monthly"),
