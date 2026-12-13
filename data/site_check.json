@@ -1,6 +1,6 @@
 {
  "date": "2026-12-13",
- "upcoming": 608,
+ "upcoming": 614,
  "blank": [
   "Afriquoi",
   "Aleph Aguiar Quintet",
@@ -100,6 +100,7 @@
   "Pip Millett",
   "Pixie Anam",
   "Played Live: Kendrick’s To Pimp A Butterfly",
+  "RCM Jazz Orchestra",
   "Reuben James",
   "Rick Margitza Quartet",
   "Roberto Pla Big Band Latino",
@@ -173,6 +174,8 @@
   "Milton Court": 6,
   "East Side Jazz Club": 1,
   "Blue Note London": 99,
-  "Trinity Laban": 2
+  "Trinity Laban": 2,
+  "Royal College of Music": 1,
+  "Royal Academy of Music": 5
  }
 }
