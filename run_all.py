@@ -49,6 +49,7 @@ SCRAPERS = [
     ("Trinity Laban", "scraper_trinitylaban", "monthly"),
     ("Guildhall (GSMD)", "scraper_gsmd", "monthly"),
     ("Royal College of Music", "scraper_rcm", "monthly"),
+    ("Royal Academy of Music", "scraper_ram", "monthly"),
     ("Wigmore Hall", "scraper_wigmorehall", "monthly"),
     ("Cadogan Hall", "scraper_cadogan", "monthly"),
     ("Cafe OTO", "scraper_cafeoto", "monthly"),
