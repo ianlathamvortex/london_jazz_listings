@@ -48,6 +48,7 @@ SCRAPERS = [
     ("Blue Note London", "scraper_bluenote", "weekly"),
     ("Trinity Laban", "scraper_trinitylaban", "monthly"),
     ("Guildhall (GSMD)", "scraper_gsmd", "monthly"),
+    ("Royal College of Music", "scraper_rcm", "monthly"),
     ("Wigmore Hall", "scraper_wigmorehall", "monthly"),
     ("Cadogan Hall", "scraper_cadogan", "monthly"),
     ("Cafe OTO", "scraper_cafeoto", "monthly"),
