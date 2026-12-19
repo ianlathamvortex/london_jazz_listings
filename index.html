@@ -49,6 +49,15 @@
   </script>
 
 <!-- built: 2026-06-09 17:11 -->
+  <style>
+    .home-about { padding: 2rem 0; border-bottom: 1px solid var(--border); max-width: 46rem; }
+    .home-about h2, .home-how h2 { font-size: 1.1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }
+    .home-about p { font-size: 0.95rem; line-height: 1.7; margin-bottom: 0.75rem; }
+    .home-how { padding: 2rem 0; border-bottom: 1px solid var(--border); }
+    .home-how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+    .home-how h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.4rem; }
+    .home-how p { font-size: 0.85rem; line-height: 1.6; color: var(--text-mid); }
+  </style>
 </head>
 <body>
 
@@ -62,31 +71,42 @@
         <p>Gigs, jam sessions, brunches and free entry events —<br>updated every night.</p>
       </section>
 
+      <section class="home-about">
+        <h2>What is The London Jazz List?</h2>
+        <p>A free guide to live jazz in London. Every night it gathers listings from the websites of London's jazz clubs, concert halls, pubs, restaurants and promoters, so you can see what's on in one place &mdash; tonight, this week or months ahead &mdash; and then book directly with the venue.</p>
+        <p id="home-stats">There are no ads and no accounts to create.</p>
+      </section>
+
       <div class="home-sections" id="section-counts">
         <a href="gigs.html" class="home-section-link">
-          <div class="home-section-count" id="count-gigs">—</div>
+          <div class="home-section-count" id="count-gigs">&mdash;</div>
           <div class="home-section-label">Gigs</div>
-          <div class="home-section-desc">Ticketed jazz concerts across London</div>
+          <div class="home-section-desc">Concerts and club nights across London, from tonight onwards</div>
         </a>
         <a href="jams.html" class="home-section-link">
-          <div class="home-section-count" id="count-jams">—</div>
+          <div class="home-section-count" id="count-jams">&mdash;</div>
           <div class="home-section-label">Jam Sessions</div>
-          <div class="home-section-desc">Weekly sessions open to all</div>
+          <div class="home-section-desc">Regular sessions where musicians can sit in</div>
         </a>
         <a href="brunches.html" class="home-section-link">
-          <div class="home-section-count" id="count-brunches">—</div>
+          <div class="home-section-count" id="count-brunches">&mdash;</div>
           <div class="home-section-label">Brunches</div>
           <div class="home-section-desc">Live jazz with food and drink</div>
         </a>
+        <a href="free.html" class="home-section-link">
+          <div class="home-section-count" id="count-free">&mdash;</div>
+          <div class="home-section-label">Free Entry</div>
+          <div class="home-section-desc">Live music with no ticket needed</div>
+        </a>
+        <a href="festivals.html" class="home-section-link">
+          <div class="home-section-count" id="count-festivals">&mdash;</div>
+          <div class="home-section-label">Festivals</div>
+          <div class="home-section-desc">Festivals in and around London</div>
+        </a>
         <a href="dining.html" class="home-section-link">
-          <div class="home-section-count" id="count-dining">—</div>
+          <div class="home-section-count" id="count-dining">&mdash;</div>
           <div class="home-section-label">Dining</div>
           <div class="home-section-desc">Restaurants with live jazz</div>
-        </a>
-        <a href="free.html" class="home-section-link">
-          <div class="home-section-count" id="count-free">—</div>
-          <div class="home-section-label">Free Entry</div>
-          <div class="home-section-desc">Great jazz, no ticket required</div>
         </a>
       </div>
 
@@ -104,6 +124,24 @@
         </div>
       </section>
 
+      <section class="home-how">
+        <h2>How the list works</h2>
+        <div class="home-how-grid">
+          <div>
+            <h3>Compiled every night</h3>
+            <p>Listings are collected automatically from venue and ticketing websites each night, so dates, times and prices follow what the venues publish.</p>
+          </div>
+          <div>
+            <h3>Book with the venue</h3>
+            <p>Every Book link goes to the venue or its ticket seller. The List doesn't sell tickets.</p>
+          </div>
+          <div>
+            <h3>Check before you go</h3>
+            <p>Line-ups and times can change. If it matters, confirm with the venue before you travel.</p>
+          </div>
+        </div>
+      </section>
+
     </div>
   </main>
 
@@ -116,12 +154,13 @@
     document.getElementById('footer').innerHTML = renderFooter();
 
     async function init() {
-      const [gigs, jams, brunches, free, dining] = await Promise.all([
+      const [gigs, jams, brunches, free, dining, festivals] = await Promise.all([
         fetchData('gigs'),
         fetchData('jam_sessions'),
         fetchData('brunches'),
         fetchData('free_entry'),
         fetchData('dining'),
+        fetchData('festivals'),
       ]);
 
       const t = today();
@@ -134,6 +173,11 @@
       document.getElementById('count-brunches').textContent = brunches.length;
       document.getElementById('count-free').textContent     = free.length;
       document.getElementById('count-dining').textContent   = dining.length;
+      document.getElementById('count-festivals').textContent = festivals.filter(f => (f.end_date || f.start_date || '') >= t).length;
+      const venueCount = new Set(futureGigs.map(g => g.venue_name).filter(Boolean)).size;
+      if (futureGigs.length && venueCount) {
+        document.getElementById('home-stats').textContent = 'Right now it lists ' + futureGigs.length + ' upcoming gigs at ' + venueCount + ' London venues. There are no ads and no accounts to create.';
+      }
 
       // Tonight
       const tonightEl = document.getElementById('tonight-list');
