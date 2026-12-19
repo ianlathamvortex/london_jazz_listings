@@ -81,3 +81,10 @@ Each gig in `data/gigs.json` has:
 - Deduplication is by `gig_id` (artist + venue + date slug)
 - `editors_pick`, `editors_note` and `star_rating` fields are never overwritten by scrapers
 - Description enrichment is skipped if `ANTHROPIC_API_KEY` is not set
+
+## Hosting and accounts
+
+- Site: londonjazzlist.co.uk, served through Cloudflare (Pages, deployed from this repo). Nameservers: brett.ns.cloudflare.com and vida.ns.cloudflare.com.
+- Cloudflare account login: ian.latham.vortex@gmail.com (the same email as this GitHub account).
+- A separate Cloudflare account under ianpeterlatham@yahoo.co.uk was opened in Dec 2026; it holds no projects and is not the one that hosts the site.
+- netlify.toml is a leftover from an earlier Netlify setup; the live site is not served from Netlify.
