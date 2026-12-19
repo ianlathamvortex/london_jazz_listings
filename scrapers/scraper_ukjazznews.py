@@ -9,7 +9,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
-from utils import gig, load, save, merge_gigs, clean_date, is_future
+from utils import gig, load, save, merge_gigs, clean_date, is_future, fetch
 from browser import fetch_browser, PLAYWRIGHT_AVAILABLE
 
 BASE_URL   = "https://ukjazznews.com"
@@ -76,7 +76,22 @@ LONDON_VENUES = {
     "union chapel": ("Union Chapel", "North", "Islington / Angel"),
     "earth hackney": ("EartH Theatre", "North", "Dalston"),
     "nw3": ("Various North London", "North", "Hampstead"),
+    "clocktower": ("Croydon ClockTower Cafe", "South", "Croydon"),
+    "clock tower": ("Croydon ClockTower Cafe", "South", "Croydon"),
+    "jazz sanctuary": ("The Jazz Sanctuary", "South West", "Twickenham"),
+    "the woodman": ("The Woodman", "North", "Highgate / Archway"),
+    "bull and gate": ("Bull and Gate", "North", "Kentish Town"),
+    "bull & gate": ("Bull and Gate", "North", "Kentish Town"),
+    "methodist central hall": ("Methodist Central Hall", "Central", "Whitehall / Westminster"),
+    "elgar room": ("Royal Albert Hall (Elgar Room)", "West", "Kensington"),
 }
+
+# Venues with their own dedicated scrapers - skip here to avoid duplicate/noisy entries
+HAS_OWN_SCRAPER = {"Vortex Jazz Club", "Ronnie Scott's", "PizzaExpress Jazz Club",
+                   "PizzaExpress The Pheasantry", "World Heart Beat", "Lauderdale House",
+                   "Highams Park Jazz Club"}
+# Always free entry -> free_entry.json
+FREE_VENUES = {"Croydon ClockTower Cafe"}
 
 OUTSIDE_M25 = [
     "worthing", "chichester", "guildford", "dorking", "betchworth",
@@ -87,6 +102,7 @@ OUTSIDE_M25 = [
     "upwell", "swaffham", "cheltenham", "oxford", "bristol",
     "birmingham", "leeds", "liverpool", "glasgow", "brighton",
     "folkestone", "margate", "ramsgate", "deal", "sandwich",
+    "hedsor", "chalfont", "loughton", "chichester", "bath ", "wokingham",
 ]
 
 
@@ -105,16 +121,13 @@ def _get_newsletter_urls() -> list[str]:
 def scrape() -> list:
     print("Scraping UK Jazz News...")
 
-    if not PLAYWRIGHT_AVAILABLE:
-        print("  Playwright not available — skipping UK Jazz News")
-        print("  Install with: pip install playwright && playwright install chromium")
-        return []
-
     results = []
 
     for url in _get_newsletter_urls():
         print(f"  Trying: {url}")
-        soup = fetch_browser(url, wait_for="article, .entry-content, .post-content")
+        soup = fetch(url)
+        if not soup or len(soup.get_text(" ", strip=True)) < 500:
+            soup = fetch_browser(url, wait_for="article, .entry-content, .post-content") if PLAYWRIGHT_AVAILABLE else None
         if not soup:
             continue
 
@@ -152,13 +165,13 @@ def _parse_newsletter(soup, source_url: str) -> list:
     lines = [l.strip() for l in text.split("\n") if l.strip()]
 
     # Find "Days and Weeks Ahead" section
+    # The heading also appears in the page's top menu, so use the LAST occurrence
     start_idx = 0
     for i, line in enumerate(lines):
         if any(s in line.lower() for s in
                ["days and weeks ahead", "live gigs this week",
                 "gigs this week", "days & weeks ahead"]):
             start_idx = i
-            break
 
     if start_idx == 0:
         print("  Could not find 'Days and Weeks Ahead' section")
@@ -177,54 +190,47 @@ def _parse_newsletter(soup, source_url: str) -> list:
     gig_lines = lines[start_idx:end_idx]
     print(f"  Found listings section: {len(gig_lines)} lines")
 
-    current_date = None
     for line in gig_lines:
-        # Date line
-        date_result = _extract_date(line)
-        if date_result:
-            current_date = date_result
+        if len(line) < 20 or _is_boilerplate(line):
             continue
-
-        if len(line) < 10 or _is_boilerplate(line):
+        date = _extract_date(line)
+        if not date or not is_future(date):
             continue
-
-        if not current_date or not is_future(current_date):
-            continue
-
         venue_info = _identify_venue(line)
-        if not venue_info:
+        if not venue_info or venue_info[0] in HAS_OWN_SCRAPER:
             continue
-
         venue_name, zone, hood = venue_info
-        result = _parse_gig_line(line, current_date, venue_name, zone, hood, source_url)
+        result = _parse_gig_line(line, date, venue_name, zone, hood, source_url)
         if result:
             results.append(result)
 
     return results
 
 
+MONTHS_RE = ("January|February|March|April|May|June|July|August|September|October|November|December|"
+             "Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec")
+
+
 def _extract_date(line: str) -> str | None:
-    patterns = [
-        r"(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s+"
-        r"(\d{1,2})\w*\s+"
-        r"(January|February|March|April|May|June|July|August|"
-        r"September|October|November|December)"
-        r"(?:\s+(\d{4}))?",
-        r"(\d{1,2})\s+"
-        r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
-        r"(?:\s+(\d{4}))?",
-    ]
-    for pattern in patterns:
-        m = re.search(pattern, line, re.IGNORECASE)
-        if m:
-            groups = [g for g in m.groups() if g]
-            if len(groups) >= 2:
-                try:
-                    year = groups[2] if len(groups) > 2 else "2026"
-                    return clean_date(f"{groups[0]} {groups[1]} {year}")
-                except Exception:
-                    continue
-    return None
+    """Date at the START of a gig line, e.g. 'Thursday, 17th December- ...'."""
+    m = re.match(r"\s*(?:(?:Mon|Tues?|Wednes|Thurs?|Fri|Satur|Sun)(?:day)?\s*,?\s*)?"
+                 r"(\d{1,2})(?:st|nd|rd|th)?\s+(" + MONTHS_RE + r")\b(?:\s+(\d{4}))?", line, re.I)
+    if not m:
+        return None
+    day, mon, year = m.group(1), m.group(2), m.group(3)
+    now = datetime.now()
+    if not year:
+        year = str(now.year)
+        try:
+            d = datetime.strptime(f"{day} {mon[:3].title()} {year}", "%d %b %Y")
+            if d < now - timedelta(days=60):
+                year = str(now.year + 1)
+        except ValueError:
+            return None
+    try:
+        return clean_date(f"{day} {mon} {year}")
+    except Exception:
+        return None
 
 
 def _identify_venue(line: str) -> tuple | None:
@@ -260,6 +266,10 @@ def _postcode_to_zone(pc: str) -> tuple:
 
 def _parse_gig_line(line, date, venue_name, zone, hood, source_url):
     artist = ""
+    body = re.sub(r"^\s*(?:\w+day\s*,?\s*)?\d{1,2}(?:st|nd|rd|th)?\s+\w+(?:\s+\d{4})?[^–\-]{0,30}?[–\-]\s*", "", line, count=1)
+    m0 = re.match(r"(.+?)\s+(?:are|is|at|@)\s+", body, re.I)
+    if m0 and len(m0.group(1)) >= 3:
+        artist = m0.group(1).strip(" ,–-")
 
     # Pattern: "Thursday 11 June – John Smith Quartet are at Vortex"
     # or just: "John Smith Quartet are at Vortex, N16, 7.30pm"
@@ -268,7 +278,7 @@ def _parse_gig_line(line, date, venue_name, zone, hood, source_url):
         r"[–\-]\s+(.+?)\s+at\s+(?:the\s+)?(?:" +
         "|".join(re.escape(k) for k in list(LONDON_VENUES.keys())[:30]) + ")",
     ]
-    for pattern in patterns:
+    for pattern in ([] if artist else patterns):
         m = re.search(pattern, line, re.IGNORECASE)
         if m:
             artist = m.group(1).strip()
@@ -293,7 +303,12 @@ def _parse_gig_line(line, date, venue_name, zone, hood, source_url):
     if not artist or len(artist) < 3:
         return None
 
-    artist = re.sub(r"\s+(?:are|is)\s*$", "", artist).strip().rstrip("–-").strip()
+    artist = re.sub(r"\s+(?:are|is)\s*$", "", artist).strip().rstrip("–-,").strip()
+    # strip leading time ranges, e.g. "6.30pm – 8.30pm – ACT NAME"
+    artist = re.sub(r"^(?:\d{1,2}(?:[.:]\d{2})?\s*(?:am|pm)?\s*[–\-to]*\s*)+(?=[A-Za-z“\"'])", "", artist, flags=re.I).strip()
+    # "The Elgar Room Royal Albert Hall ...: Act" -> take the act after the colon
+    if artist.lower().startswith("the elgar room") and ":" in line:
+        artist = line.split(":", 1)[1].split(" – ")[0].strip()
 
     # Clean up leading date fragments
     artist = re.sub(
@@ -305,7 +320,7 @@ def _parse_gig_line(line, date, venue_name, zone, hood, source_url):
     if not artist or len(artist) < 3:
         return None
 
-    time_m = re.search(r"(\d{1,2}[.:]\d{2})\s*(?:pm|am)?", line, re.IGNORECASE)
+    start = _start_time(line)
     special = ""
     if "album launch" in line.lower():
         special = "Album launch"
@@ -318,7 +333,8 @@ def _parse_gig_line(line, date, venue_name, zone, hood, source_url):
         artist_name=artist,
         venue_name=venue_name,
         date=date,
-        start_time=time_m.group(0) if time_m else "",
+        start_time=start,
+        price_from="Free" if venue_name in FREE_VENUES else "",
         source_url=source_url,
         ticket_url="",
         zone=zone,
@@ -327,6 +343,16 @@ def _parse_gig_line(line, date, venue_name, zone, hood, source_url):
         genre_tier1="Contemporary Jazz",
         special_occasion=special,
     )
+
+
+def _start_time(line: str) -> str:
+    if re.search(r"12\s*noon", line, re.I):
+        return "12:00"
+    m = re.search(r"(\d{1,2})(?:[.:](\d{2}))?\s*(am|pm)", line, re.I)
+    if not m:
+        return ""
+    h = int(m.group(1)) % 12 + (12 if m.group(3).lower() == "pm" else 0)
+    return f"{h:02d}:{m.group(2) or '00'}"
 
 
 def _is_boilerplate(line: str) -> bool:
@@ -345,10 +371,27 @@ def run():
     if not new_gigs:
         print("  No gigs found")
         return
-    existing = load("gigs")
-    merged, added = merge_gigs(existing, new_gigs)
-    save("gigs", merged)
-    print(f"  Added {added} new gigs from UK Jazz News")
+    free = [g for g in new_gigs if g["venue_name"] in FREE_VENUES]
+    paid = [g for g in new_gigs if g["venue_name"] not in FREE_VENUES]
+    if paid:
+        merged, added = merge_gigs(load("gigs"), paid)
+        save("gigs", merged)
+        print(f"  Added {added} new gigs from UK Jazz News")
+    if free:
+        existing = load("free_entry")
+        have = {(e.get("artist_name"), e.get("date"), e.get("venue_name")) for e in existing}
+        n = 0
+        for g in free:
+            if (g["artist_name"], g["date"], g["venue_name"]) in have:
+                continue
+            e = dict(g)
+            e["entry_id"] = "free-" + g["gig_id"]
+            e["event_name"] = g["artist_name"]
+            e["booking_url"] = ""
+            e["free_entry_type"] = "Free"
+            existing.append(e); n += 1
+        save("free_entry", existing)
+        print(f"  Added {n} new free UK Jazz News events")
 
 
 if __name__ == "__main__":
