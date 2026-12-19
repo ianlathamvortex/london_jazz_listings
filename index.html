@@ -57,6 +57,10 @@
     .home-how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
     .home-how h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.4rem; }
     .home-how p { font-size: 0.85rem; line-height: 1.6; color: var(--text-mid); }
+    @media (min-width: 700px) {
+      .home-sections.tiles-6 { grid-template-columns: repeat(3, 1fr); }
+      .home-sections.tiles-6 .home-section-link:nth-child(3n) { border-right: none; }
+    }
   </style>
 </head>
 <body>
@@ -173,7 +177,15 @@
       document.getElementById('count-brunches').textContent = brunches.length;
       document.getElementById('count-free').textContent     = free.length;
       document.getElementById('count-dining').textContent   = dining.length;
-      document.getElementById('count-festivals').textContent = festivals.filter(f => (f.end_date || f.start_date || '') >= t).length;
+      const festCount = festivals.filter(f => (f.end_date || f.start_date || '') >= t).length;
+      if (festCount) {
+        document.getElementById('count-festivals').textContent = festCount;
+      } else {
+        document.getElementById('count-festivals').closest('a').remove();
+      }
+      if (document.querySelectorAll('#section-counts .home-section-link').length === 6) {
+        document.getElementById('section-counts').classList.add('tiles-6');
+      }
       const venueCount = new Set(futureGigs.map(g => g.venue_name).filter(Boolean)).size;
       if (futureGigs.length && venueCount) {
         document.getElementById('home-stats').textContent = 'Right now it lists ' + futureGigs.length + ' upcoming gigs at ' + venueCount + ' London venues. There are no ads and no accounts to create.';
