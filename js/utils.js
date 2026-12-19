@@ -304,3 +304,24 @@ function renderDiningCard(d) {
       </div>
     </div>`;
 }
+
+// ── Outbound click counting (aggregate only, no cookies or personal data) ──
+document.addEventListener('click', function (ev) {
+  try {
+    const a = ev.target.closest && ev.target.closest('a.gig-ticket-link, a.brunch-book-link, a.free-name-link');
+    if (!a || !a.href) return;
+    let kind = 'other', venue = '';
+    const gc = a.closest('.gig-card'), bc = a.closest('.brunch-card'), fc = a.closest('.free-item');
+    if (gc)      { kind = 'gig';    venue = (gc.querySelector('.gig-venue-name') || {}).textContent; }
+    else if (bc) { kind = 'brunch'; venue = (bc.querySelector('.brunch-venue') || {}).textContent; }
+    else if (fc) { kind = 'free';   venue = ((fc.querySelector('.free-venue') || {}).textContent || '').split(' · ')[0]; }
+    const body = JSON.stringify({
+      venue: (venue || '').replace('★', '').trim(),
+      kind: kind,
+      page: location.pathname.replace(/^\//, '') || 'index',
+      host: new URL(a.href).hostname.replace(/^www\./, '')
+    });
+    if (navigator.sendBeacon) navigator.sendBeacon('/api/click', new Blob([body], { type: 'application/json' }));
+    else fetch('/api/click', { method: 'POST', body: body, keepalive: true });
+  } catch (e) {}
+}, true);
