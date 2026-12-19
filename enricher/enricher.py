@@ -269,6 +269,12 @@ def _site_check(records, today):
         by_venue[r.get("venue_name", "")] = by_venue.get(r.get("venue_name", ""), 0) + 1
     rep["venue_counts"] = by_venue
     try:
+        import urllib.request
+        req = urllib.request.Request("https://londonjazzlist.co.uk/api/stats?days=7", headers={"User-Agent": "ljl-site-check"})
+        rep["audience_clicks_7d"] = json.loads(urllib.request.urlopen(req, timeout=15).read().decode("utf-8"))
+    except Exception as e:
+        rep["audience_clicks_7d"] = {"error": str(e)[:100]}
+    try:
         (Path(__file__).parent.parent / "data" / "site_check.json").write_text(json.dumps(rep, indent=1, ensure_ascii=False), encoding="utf-8")
     except Exception as e:
         print(f"  site_check write error: {e}")
