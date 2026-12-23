@@ -1,6 +1,6 @@
 {
- "date": "2026-12-22",
- "upcoming": 617,
+ "date": "2026-12-23",
+ "upcoming": 605,
  "blank": [
   "Adam Bishop Quartet with Nick Tomalin (piano), Matt Fishwick (drums) – lunchtime",
   "Afriquoi",
@@ -102,7 +102,6 @@
   "Klara Devlin Quartet",
   "Kobie Dozier",
   "LAPP and The Fellas",
-  "La Bouche Manouche",
   "Lady Blackbird",
   "Lauren Lucille & Daniel Hewson",
   "Leon Dixon",
@@ -174,7 +173,6 @@
   "South London Jazz Orchestra",
   "THE SADE SHOW WITH YEMI BOLATIWA",
   "The Blackbyrds",
-  "The Brand New Heavies",
   "The Breen Jackson Jazz Orchestra",
   "The Brit Funk Association",
   "The Edwin Starr Band",
@@ -230,23 +228,23 @@
   "2026-12-25"
  ],
  "venue_counts": {
-  "PizzaExpress Live The Pheasantry": 50,
-  "PizzaExpress Live Holborn": 89,
-  "PizzaExpress Live Soho": 118,
+  "PizzaExpress Live The Pheasantry": 48,
+  "PizzaExpress Live Holborn": 88,
+  "PizzaExpress Live Soho": 117,
   "Lauderdale House": 7,
-  "Vortex Jazz Club": 36,
-  "World Heart Beat": 11,
-  "Ronnie Scott's": 143,
+  "Vortex Jazz Club": 34,
+  "World Heart Beat": 10,
+  "Ronnie Scott's": 140,
   "PizzaExpress Live Leicester Square": 14,
   "Milton Court": 6,
   "Jazzlive at The Crypt": 1,
-  "Blue Note London": 107,
+  "Blue Note London": 106,
   "Trinity Laban": 5,
   "Royal College of Music": 1,
   "Royal Academy of Music": 5,
   "Grow": 1,
-  "Crazy Coqs / Brasserie Zedel": 3,
   "Oval Tavern": 8,
+  "Crazy Coqs / Brasserie Zedel": 2,
   "Drayton Court Hotel": 1,
   "606 Club": 6,
   "East Side Jazz Club": 4,
@@ -254,31 +252,35 @@
  },
  "audience_clicks_7d": {
   "days": 7,
-  "since": "2026-12-15",
-  "total": 63,
+  "since": "2026-12-16",
+  "total": 89,
   "venues": [
    {
     "venue": "Ronnie Scott's",
-    "n": 29
+    "n": 40
    },
    {
     "venue": "PizzaExpress Live The Pheasantry",
     "n": 13
    },
    {
+    "venue": "Vortex Jazz Club",
+    "n": 10
+   },
+   {
+    "venue": "Blue Note London",
+    "n": 9
+   },
+   {
     "venue": "Trinity Laban",
     "n": 5
    },
    {
-    "venue": "Blue Note London",
-    "n": 5
-   },
-   {
-    "venue": "Vortex Jazz Club",
-    "n": 4
-   },
-   {
     "venue": "PizzaExpress Live Holborn",
+    "n": 3
+   },
+   {
+    "venue": "Charlie's at Brown's Hotel",
     "n": 2
    },
    {
@@ -294,25 +296,37 @@
     "n": 1
    },
    {
+    "venue": "PizzaExpress Live Soho",
+    "n": 1
+   },
+   {
     "venue": "PizzaExpress Live Leicester Square",
     "n": 1
    },
    {
     "venue": "Lauderdale House",
     "n": 1
+   },
+   {
+    "venue": "Cafetería Croydon ClockTower",
+    "n": 1
    }
   ],
   "pages": [
    {
     "page": "gigs",
-    "n": 44
+    "n": 65
    },
    {
     "page": "index",
-    "n": 18
+    "n": 20
    },
    {
     "page": "brunches",
+    "n": 3
+   },
+   {
+    "page": "free",
     "n": 1
    }
   ],
@@ -328,6 +342,14 @@
    {
     "day": "2026-12-21",
     "n": 24
+   },
+   {
+    "day": "2026-12-22",
+    "n": 24
+   },
+   {
+    "day": "2026-12-23",
+    "n": 2
    }
   ]
  }
