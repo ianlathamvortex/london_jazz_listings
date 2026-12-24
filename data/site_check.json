@@ -1,6 +1,6 @@
 {
- "date": "2026-12-23",
- "upcoming": 605,
+ "date": "2026-12-24",
+ "upcoming": 595,
  "blank": [
   "Adam Bishop Quartet with Nick Tomalin (piano), Matt Fishwick (drums) – lunchtime",
   "Afriquoi",
@@ -84,7 +84,6 @@
   "Jeremy Sassoon & Friends",
   "Joe Armon-Jones",
   "Joe Martin (UK) and band",
-  "Joel Culpepper",
   "John Adams",
   "John Butcher & Caius Williams",
   "Jon Cleary & the Absolute Monster Gentlemen",
@@ -211,8 +210,7 @@
   "Dreamweavers: Citadel"
  ],
  "promo_or_name_first": [
-  "Ivo Neame Trio",
-  "Julian Siegel Quartet"
+  "Ivo Neame Trio"
  ],
  "too_long": [],
  "editors_picks_blank": [],
@@ -228,17 +226,17 @@
   "2026-12-25"
  ],
  "venue_counts": {
-  "PizzaExpress Live The Pheasantry": 48,
-  "PizzaExpress Live Holborn": 88,
-  "PizzaExpress Live Soho": 117,
+  "PizzaExpress Live The Pheasantry": 46,
+  "PizzaExpress Live Holborn": 87,
+  "PizzaExpress Live Soho": 116,
   "Lauderdale House": 7,
-  "Vortex Jazz Club": 34,
+  "Vortex Jazz Club": 32,
   "World Heart Beat": 10,
-  "Ronnie Scott's": 140,
+  "Ronnie Scott's": 137,
   "PizzaExpress Live Leicester Square": 14,
   "Milton Court": 6,
   "Jazzlive at The Crypt": 1,
-  "Blue Note London": 106,
+  "Blue Note London": 105,
   "Trinity Laban": 5,
   "Royal College of Music": 1,
   "Royal Academy of Music": 5,
@@ -252,28 +250,32 @@
  },
  "audience_clicks_7d": {
   "days": 7,
-  "since": "2026-12-16",
-  "total": 89,
+  "since": "2026-12-17",
+  "total": 109,
   "venues": [
    {
     "venue": "Ronnie Scott's",
-    "n": 40
+    "n": 46
    },
    {
     "venue": "PizzaExpress Live The Pheasantry",
-    "n": 13
+    "n": 18
    },
    {
     "venue": "Vortex Jazz Club",
-    "n": 10
+    "n": 13
    },
    {
     "venue": "Blue Note London",
-    "n": 9
+    "n": 12
    },
    {
     "venue": "Trinity Laban",
     "n": 5
+   },
+   {
+    "venue": "PizzaExpress Live Soho",
+    "n": 3
    },
    {
     "venue": "PizzaExpress Live Holborn",
@@ -296,10 +298,6 @@
     "n": 1
    },
    {
-    "venue": "PizzaExpress Live Soho",
-    "n": 1
-   },
-   {
     "venue": "PizzaExpress Live Leicester Square",
     "n": 1
    },
@@ -310,20 +308,24 @@
    {
     "venue": "Cafetería Croydon ClockTower",
     "n": 1
+   },
+   {
+    "venue": "606 Club",
+    "n": 1
    }
   ],
   "pages": [
    {
     "page": "gigs",
-    "n": 65
+    "n": 74
    },
    {
     "page": "index",
-    "n": 20
+    "n": 30
    },
    {
     "page": "brunches",
-    "n": 3
+    "n": 4
    },
    {
     "page": "free",
@@ -349,7 +351,7 @@
    },
    {
     "day": "2026-12-23",
-    "n": 2
+    "n": 22
    }
   ]
  }
