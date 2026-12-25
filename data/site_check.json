@@ -1,6 +1,6 @@
 {
- "date": "2026-12-24",
- "upcoming": 595,
+ "date": "2026-12-25",
+ "upcoming": 594,
  "blank": [
   "Adam Bishop Quartet with Nick Tomalin (piano), Matt Fishwick (drums) – lunchtime",
   "Afriquoi",
@@ -232,7 +232,7 @@
   "Lauderdale House": 7,
   "Vortex Jazz Club": 32,
   "World Heart Beat": 10,
-  "Ronnie Scott's": 137,
+  "Ronnie Scott's": 136,
   "PizzaExpress Live Leicester Square": 14,
   "Milton Court": 6,
   "Jazzlive at The Crypt": 1,
@@ -250,24 +250,24 @@
  },
  "audience_clicks_7d": {
   "days": 7,
-  "since": "2026-12-17",
-  "total": 109,
+  "since": "2026-12-18",
+  "total": 124,
   "venues": [
    {
     "venue": "Ronnie Scott's",
-    "n": 46
+    "n": 57
    },
    {
     "venue": "PizzaExpress Live The Pheasantry",
-    "n": 18
+    "n": 19
    },
    {
     "venue": "Vortex Jazz Club",
-    "n": 13
+    "n": 14
    },
    {
     "venue": "Blue Note London",
-    "n": 12
+    "n": 14
    },
    {
     "venue": "Trinity Laban",
@@ -317,11 +317,11 @@
   "pages": [
    {
     "page": "gigs",
-    "n": 74
+    "n": 87
    },
    {
     "page": "index",
-    "n": 30
+    "n": 32
    },
    {
     "page": "brunches",
@@ -352,6 +352,10 @@
    {
     "day": "2026-12-23",
     "n": 22
+   },
+   {
+    "day": "2026-12-24",
+    "n": 15
    }
   ]
  }
