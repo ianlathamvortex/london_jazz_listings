@@ -1,5 +1,5 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "upcoming": 594,
  "blank": [
   "Adam Bishop Quartet with Nick Tomalin (piano), Matt Fishwick (drums) – lunchtime",
@@ -222,9 +222,7 @@
   "The SoulTrippers New Year’s Eve Party"
  ],
  "suspect_venues": [],
- "ronnies_missing_days_next_30": [
-  "2026-12-25"
- ],
+ "ronnies_missing_days_next_30": [],
  "venue_counts": {
   "PizzaExpress Live The Pheasantry": 46,
   "PizzaExpress Live Holborn": 87,
@@ -250,12 +248,12 @@
  },
  "audience_clicks_7d": {
   "days": 7,
-  "since": "2026-12-18",
-  "total": 124,
+  "since": "2026-12-19",
+  "total": 131,
   "venues": [
    {
     "venue": "Ronnie Scott's",
-    "n": 57
+    "n": 60
    },
    {
     "venue": "PizzaExpress Live The Pheasantry",
@@ -263,7 +261,7 @@
    },
    {
     "venue": "Vortex Jazz Club",
-    "n": 14
+    "n": 15
    },
    {
     "venue": "Blue Note London",
@@ -275,11 +273,15 @@
    },
    {
     "venue": "PizzaExpress Live Soho",
-    "n": 3
+    "n": 4
    },
    {
     "venue": "PizzaExpress Live Holborn",
     "n": 3
+   },
+   {
+    "venue": "Croydon ClockTower Cafe",
+    "n": 2
    },
    {
     "venue": "Charlie's at Brown's Hotel",
@@ -308,16 +310,12 @@
    {
     "venue": "Cafetería Croydon ClockTower",
     "n": 1
-   },
-   {
-    "venue": "606 Club",
-    "n": 1
    }
   ],
   "pages": [
    {
     "page": "gigs",
-    "n": 87
+    "n": 92
    },
    {
     "page": "index",
@@ -329,7 +327,7 @@
    },
    {
     "page": "free",
-    "n": 1
+    "n": 3
    }
   ],
   "daily": [
@@ -356,6 +354,10 @@
    {
     "day": "2026-12-24",
     "n": 15
+   },
+   {
+    "day": "2026-12-25",
+    "n": 7
    }
   ]
  }
