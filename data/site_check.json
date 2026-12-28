@@ -1,6 +1,6 @@
 {
- "date": "2026-12-27",
- "upcoming": 618,
+ "date": "2026-12-28",
+ "upcoming": 609,
  "blank": [
   "Adam Bishop Quartet with Nick Tomalin (piano), Matt Fishwick (drums) – lunchtime",
   "Afriquoi",
@@ -70,7 +70,6 @@
   "Gary Wilcox (drums) Quartet with Tim Whitehead (sax), Cameron Pierre (guitar) – lunchtime",
   "Gary Williams",
   "George Johnson",
-  "Georgia Cécile’s End-Of-Year Party",
   "Grace Elliott",
   "Groove Garden by Sorin Zlat",
   "Guildhall Big Band: The Music of Allan Ganley with Elaine Delmar",
@@ -157,7 +156,6 @@
   "One Night With Marilyn",
   "Orlando Le Fleming – Rhythm Section Workshop",
   "Orquesta Mambarito",
-  "Pete Long Quintet with Mark Armstrong (trumpet), Matt Skelton (drums), Liam Dunachie (piano), Simon Read (bass) – lunchtime",
   "Pete Wareham – Silver Birch",
   "Philip Jones Brass Ensembles Competition Final",
   "Pigfoot",
@@ -245,7 +243,6 @@
   "Bourbon & Blues: Dynamic evening of Swing Kazz, Blues, Motown & more from the much celebrated Italian guitar maestro Giulio Romano & Canadian vocalist Dom Durner over in the Biston Room",
   "Brandon Allen (sax) Quartet with Mike Soper (trumpet), Sam Leak (organ), Dave Ingamells (drums) – lunchtime",
   "Izo FitzRoy",
-  "Pete Long Quintet with Mark Armstrong (trumpet), Matt Skelton (drums), Liam Dunachie (piano), Simon Read (bass) – lunchtime",
   "SoulSessions: The Neo Soul Experience",
   "The Gill Cook Quartet present “Something Cool” in honour of the ‘Queen of Cool Jazz’, June Christie",
   "The Katriona Taylor Quartet present “The Best Of Bacharach” in a celebration of one of the most celebrated songwriters of the 20th Century over in the Boston Room",
@@ -257,67 +254,67 @@
  ],
  "venue_counts": {
   "PizzaExpress Live The Pheasantry": 50,
-  "PizzaExpress Live Holborn": 93,
-  "PizzaExpress Live Soho": 122,
+  "PizzaExpress Live Holborn": 92,
+  "PizzaExpress Live Soho": 121,
   "Lauderdale House": 7,
-  "Vortex Jazz Club": 38,
+  "Vortex Jazz Club": 37,
   "World Heart Beat": 11,
-  "Ronnie Scott's": 134,
+  "Ronnie Scott's": 131,
   "PizzaExpress Live Leicester Square": 14,
   "Milton Court": 6,
   "Jazzlive at The Crypt": 1,
-  "Blue Note London": 104,
+  "Blue Note London": 103,
   "Trinity Laban": 5,
   "Royal College of Music": 1,
   "Royal Academy of Music": 5,
   "Grow": 1,
-  "Oval Tavern": 7,
-  "Crazy Coqs / Brasserie Zedel": 2,
   "Drayton Court Hotel": 1,
+  "Crazy Coqs / Brasserie Zedel": 1,
   "606 Club": 6,
+  "Oval Tavern": 6,
   "East Side Jazz Club": 4,
   "Royal Albert Hall": 1,
   "George IV": 5
  },
  "audience_clicks_7d": {
   "days": 7,
-  "since": "2026-12-20",
-  "total": 146,
+  "since": "2026-12-21",
+  "total": 182,
   "venues": [
    {
     "venue": "Ronnie Scott's",
-    "n": 64
-   },
-   {
-    "venue": "PizzaExpress Live The Pheasantry",
-    "n": 17
+    "n": 76
    },
    {
     "venue": "Blue Note London",
-    "n": 17
+    "n": 26
    },
    {
     "venue": "Vortex Jazz Club",
-    "n": 14
+    "n": 19
    },
    {
     "venue": "PizzaExpress Live Soho",
-    "n": 9
+    "n": 18
    },
    {
     "venue": "PizzaExpress Live Holborn",
-    "n": 6
+    "n": 13
    },
    {
-    "venue": "Trinity Laban",
-    "n": 5
+    "venue": "PizzaExpress Live The Pheasantry",
+    "n": 12
+   },
+   {
+    "venue": "Lauderdale House",
+    "n": 4
    },
    {
     "venue": "Quaglino's",
     "n": 3
    },
    {
-    "venue": "Lauderdale House",
+    "venue": "Grow",
     "n": 2
    },
    {
@@ -329,15 +326,15 @@
     "n": 2
    },
    {
-    "venue": "World Heart Beat",
-    "n": 1
-   },
-   {
     "venue": "Royal Academy of Music",
     "n": 1
    },
    {
     "venue": "PizzaExpress Live Leicester Square",
+    "n": 1
+   },
+   {
+    "venue": "Jazzlive at The Crypt",
     "n": 1
    },
    {
@@ -348,11 +345,11 @@
   "pages": [
    {
     "page": "gigs",
-    "n": 102
+    "n": 137
    },
    {
     "page": "index",
-    "n": 35
+    "n": 36
    },
    {
     "page": "brunches",
@@ -364,10 +361,6 @@
    }
   ],
   "daily": [
-   {
-    "day": "2026-12-20",
-    "n": 22
-   },
    {
     "day": "2026-12-21",
     "n": 24
@@ -394,6 +387,10 @@
    },
    {
     "day": "2026-12-27",
+    "n": 58
+   },
+   {
+    "day": "2026-12-28",
     "n": 1
    }
   ]
