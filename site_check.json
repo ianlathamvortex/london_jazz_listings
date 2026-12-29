@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28",
- "upcoming": 609,
+ "date": "2026-12-29",
+ "upcoming": 604,
  "blank": [
   "Adam Bishop Quartet with Nick Tomalin (piano), Matt Fishwick (drums) – lunchtime",
   "Afriquoi",
@@ -254,16 +254,16 @@
  ],
  "venue_counts": {
   "PizzaExpress Live The Pheasantry": 50,
-  "PizzaExpress Live Holborn": 92,
-  "PizzaExpress Live Soho": 121,
+  "PizzaExpress Live Soho": 120,
+  "PizzaExpress Live Holborn": 91,
   "Lauderdale House": 7,
   "Vortex Jazz Club": 37,
   "World Heart Beat": 11,
-  "Ronnie Scott's": 131,
+  "Ronnie Scott's": 129,
   "PizzaExpress Live Leicester Square": 14,
   "Milton Court": 6,
   "Jazzlive at The Crypt": 1,
-  "Blue Note London": 103,
+  "Blue Note London": 102,
   "Trinity Laban": 5,
   "Royal College of Music": 1,
   "Royal Academy of Music": 5,
@@ -278,40 +278,40 @@
  },
  "audience_clicks_7d": {
   "days": 7,
-  "since": "2026-12-21",
-  "total": 182,
+  "since": "2026-12-22",
+  "total": 209,
   "venues": [
    {
     "venue": "Ronnie Scott's",
-    "n": 76
+    "n": 79
    },
    {
     "venue": "Blue Note London",
-    "n": 26
-   },
-   {
-    "venue": "Vortex Jazz Club",
-    "n": 19
+    "n": 31
    },
    {
     "venue": "PizzaExpress Live Soho",
-    "n": 18
+    "n": 28
+   },
+   {
+    "venue": "Vortex Jazz Club",
+    "n": 26
    },
    {
     "venue": "PizzaExpress Live Holborn",
-    "n": 13
+    "n": 22
    },
    {
     "venue": "PizzaExpress Live The Pheasantry",
-    "n": 12
+    "n": 8
    },
    {
     "venue": "Lauderdale House",
-    "n": 4
+    "n": 3
    },
    {
     "venue": "Quaglino's",
-    "n": 3
+    "n": 2
    },
    {
     "venue": "Grow",
@@ -326,11 +326,7 @@
     "n": 2
    },
    {
-    "venue": "Royal Academy of Music",
-    "n": 1
-   },
-   {
-    "venue": "PizzaExpress Live Leicester Square",
+    "venue": "World Heart Beat",
     "n": 1
    },
    {
@@ -340,20 +336,24 @@
    {
     "venue": "Cafetería Croydon ClockTower",
     "n": 1
+   },
+   {
+    "venue": "606 Club",
+    "n": 1
    }
   ],
   "pages": [
    {
     "page": "gigs",
-    "n": 137
+    "n": 158
    },
    {
     "page": "index",
-    "n": 36
+    "n": 43
    },
    {
     "page": "brunches",
-    "n": 6
+    "n": 5
    },
    {
     "page": "free",
@@ -361,10 +361,6 @@
    }
   ],
   "daily": [
-   {
-    "day": "2026-12-21",
-    "n": 24
-   },
    {
     "day": "2026-12-22",
     "n": 24
@@ -391,7 +387,11 @@
    },
    {
     "day": "2026-12-28",
-    "n": 1
+    "n": 47
+   },
+   {
+    "day": "2026-12-29",
+    "n": 5
    }
   ]
  }
