@@ -1,6 +1,6 @@
 {
- "date": "2027-01-01",
- "upcoming": 583,
+ "date": "2027-01-02",
+ "upcoming": 580,
  "blank": [
   "Adam Bishop Quartet with Nick Tomalin (piano), Matt Fishwick (drums) – lunchtime",
   "Amena",
@@ -146,11 +146,11 @@
  "venue_counts": {
   "PizzaExpress Live The Pheasantry": 48,
   "PizzaExpress Live Holborn": 90,
-  "PizzaExpress Live Soho": 117,
+  "PizzaExpress Live Soho": 116,
   "Lauderdale House": 7,
-  "Vortex Jazz Club": 34,
+  "Vortex Jazz Club": 33,
   "World Heart Beat": 11,
-  "Ronnie Scott's": 123,
+  "Ronnie Scott's": 122,
   "PizzaExpress Live Leicester Square": 14,
   "Milton Court": 6,
   "Jazzlive at The Crypt": 1,
@@ -167,24 +167,24 @@
  },
  "audience_clicks_7d": {
   "days": 7,
-  "since": "2026-12-25",
-  "total": 240,
+  "since": "2026-12-26",
+  "total": 259,
   "venues": [
    {
     "venue": "Ronnie Scott's",
-    "n": 86
-   },
-   {
-    "venue": "PizzaExpress Live Soho",
-    "n": 40
+    "n": 88
    },
    {
     "venue": "Blue Note London",
-    "n": 39
+    "n": 45
+   },
+   {
+    "venue": "PizzaExpress Live Soho",
+    "n": 41
    },
    {
     "venue": "Vortex Jazz Club",
-    "n": 24
+    "n": 27
    },
    {
     "venue": "PizzaExpress Live Holborn",
@@ -192,10 +192,14 @@
    },
    {
     "venue": "PizzaExpress Live The Pheasantry",
-    "n": 13
+    "n": 14
    },
    {
     "venue": "Lauderdale House",
+    "n": 5
+   },
+   {
+    "venue": "Quaglino's",
     "n": 4
    },
    {
@@ -203,11 +207,11 @@
     "n": 4
    },
    {
-    "venue": "Quaglino's",
+    "venue": "PizzaExpress Live Leicester Square",
     "n": 2
    },
    {
-    "venue": "Croydon ClockTower Cafe",
+    "venue": "Charlie's at Brown's Hotel",
     "n": 2
    },
    {
@@ -215,30 +219,30 @@
     "n": 1
    },
    {
-    "venue": "PizzaExpress Live Leicester Square",
+    "venue": "MaMaSaint",
     "n": 1
    },
    {
     "venue": "Jazzlive at The Crypt",
+    "n": 1
+   },
+   {
+    "venue": "606 Club",
     "n": 1
    }
   ],
   "pages": [
    {
     "page": "gigs",
-    "n": 161
+    "n": 172
    },
    {
     "page": "index",
-    "n": 74
-   },
-   {
-    "page": "free",
-    "n": 2
+    "n": 78
    },
    {
     "page": "brunches",
-    "n": 2
+    "n": 8
    },
    {
     "page": "venues",
@@ -246,10 +250,6 @@
    }
   ],
   "daily": [
-   {
-    "day": "2026-12-25",
-    "n": 7
-   },
    {
     "day": "2026-12-26",
     "n": 31
@@ -273,6 +273,10 @@
    {
     "day": "2026-12-31",
     "n": 12
+   },
+   {
+    "day": "2027-01-01",
+    "n": 26
    }
   ]
  }
